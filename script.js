@@ -49,14 +49,10 @@ function renderHeader() {
     <a class="brand" href="#inicio">SIG<small>Soluciones Industriales Galante</small></a>
     <div class="header-tools">
       <nav aria-label="Secciones">${links}</nav>
-      <label class="theme-switch" aria-label="Cambiar entre modo oscuro y claro">
-        <span class="theme-icon" aria-hidden="true">☾</span>
-        <input id="theme-toggle" type="checkbox" aria-label="Activar modo claro">
-        <span class="switch-track"><span class="switch-thumb"></span></span>
-        <span class="theme-icon" aria-hidden="true">☀</span>
-      </label>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
     </div>
-  </div></header>`;
+  </div></header>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true"><nav aria-label="Secciones">${links}</nav></div>`;
 }
 
 function renderHero() {
@@ -182,12 +178,25 @@ function updateActiveNavigationLink() {
 // Also jumps to the section named in the URL, because it does not exist until rendered.
 function mountPage() {
   stage.innerHTML = renderPage();
-  const themeToggle = document.getElementById("theme-toggle");
-  themeToggle.checked = false;
-  themeToggle.addEventListener("change", () => {
-    stage.querySelector(".site").classList.toggle("light-theme", themeToggle.checked);
-    themeToggle.setAttribute("aria-label", themeToggle.checked ? "Activar modo oscuro" : "Activar modo claro");
+  const menuToggle = stage.querySelector(".menu-toggle");
+  const mobileMenu = stage.querySelector(".mobile-menu");
+  const closeMenu = () => {
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menú");
+    mobileMenu.classList.remove("is-open");
+    mobileMenu.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+    mobileMenu.classList.toggle("is-open", !isOpen);
+    mobileMenu.setAttribute("aria-hidden", String(isOpen));
+    document.body.style.overflow = isOpen ? "" : "hidden";
   });
+  mobileMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
   stage.querySelectorAll("[data-reveal]").forEach(element => revealObserver.observe(element));
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
   updateActiveNavigationLink();
