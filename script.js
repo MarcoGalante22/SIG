@@ -1,8 +1,8 @@
 // Placeholder contact data: replace with the real one.
 const contactInformation = {
   email: "contacto@siggalante.com.ar",
-  phoneLabel: "+54 11 0000-0000",
-  phoneLink: "+541100000000"
+  phoneLabel: "+54 11 6011-7349",
+  phoneLink: "+541160117349"
 };
 
 // Line drawings shown while there are no real photos.
@@ -14,14 +14,17 @@ const drawingPaths = {
 };
 
 const services = [
-  { title: "Mantenimiento industrial", drawing: "maintenance", photo: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85", description: "Mantenimiento preventivo y correctivo de equipos y líneas de producción. El objetivo es reducir las paradas no programadas." },
-  { title: "Montajes y estructuras metálicas", drawing: "structures", photo: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=85", description: "Fabricación y montaje de estructuras, soportes y plataformas. Cada trabajo se adapta a las necesidades de la planta." },
-  { title: "Instalaciones eléctricas", drawing: "electrical", photo: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85", description: "Tableros, cableado y adecuación de instalaciones industriales. Trabajo ordenado y con foco en la seguridad." }
+  { title: "Automatización industrial", file: "servicio-automatizacion", drawing: "maintenance", photo: "https://images.unsplash.com/photo-1716191299980-a6e8827ba10b?auto=format&fit=crop&w=1200&q=80", description: "Diseño y puesta en marcha de soluciones automatizadas, con neumática aplicada y mecánica de precisión, para producir más y de forma más estable." },
+  { title: "Manipulación de materiales y ergonomía", file: "servicio-manipulacion", drawing: "structures", photo: "https://images.unsplash.com/photo-1777642328916-d96fc156f32b?auto=format&fit=crop&w=1200&q=80", description: "Equipos y dispositivos para mover piezas y cargas con menos esfuerzo, mejorando la seguridad de cada puesto y el ritmo de trabajo." },
+  { title: "Ingeniería y proyectos llave en mano", file: "servicio-proyectos", drawing: "structures", photo: "https://images.unsplash.com/photo-1787039467622-ddec5c24320c?auto=format&fit=crop&w=1200&q=80", description: "Un solo responsable para todo el proyecto: relevamiento, propuesta técnica, diseño, fabricación, montaje y puesta en marcha." },
+  { title: "Optimización de procesos y layout", file: "servicio-procesos", drawing: "plant", photo: "https://images.unsplash.com/photo-1772299121503-cd62a57e3a26?auto=format&fit=crop&w=1200&q=80", description: "Ordenamos sectores y celdas de producción para mejorar el flujo de materiales y la eficiencia, y capacitamos al personal en los nuevos estándares." },
+  { title: "Gestión de calidad y auditorías", file: "servicio-calidad", drawing: "electrical", photo: "https://images.unsplash.com/photo-1717386255773-a456c611dc4e?auto=format&fit=crop&w=1200&q=80", description: "Acompañamos a su planta en sistemas de calidad y en la preparación de auditorías ISO 9001, BRCGS y FSSC 22000." }
 ];
 
 const navigationLinks = [
   { sectionId: "empresa", label: "Empresa" },
   { sectionId: "servicios", label: "Servicios" },
+  { sectionId: "experiencia", label: "Experiencia" },
   { sectionId: "proceso", label: "Cómo trabajamos" },
   { sectionId: "contacto", label: "Contacto" }
 ];
@@ -33,13 +36,33 @@ const workSteps = [
   { title: "Ejecución", description: "Realizamos el trabajo y lo revisamos juntos." }
 ];
 
-// Renders an <img> when photoSource is provided; otherwise a line drawing.
-function renderPhoto(drawingName, photoDescription, photoSource) {
-  const content = photoSource
-    ? `<img src="${photoSource}" alt="${photoDescription}">`
-    : `<svg viewBox="0 0 400 300" role="img" aria-label="${photoDescription}"><path d="${drawingPaths[drawingName]}"/></svg>`;
+// Shows a line drawing until applyPhotos() finds a photo.
+function renderPhoto(fileName, drawingName, photoDescription, fallbackUrl) {
+  return `<figure class="photo" data-photo="${fileName}" data-fallback="${fallbackUrl}" data-alt="${photoDescription}">
+    <svg viewBox="0 0 400 300" role="img" aria-label="${photoDescription}"><path d="${drawingPaths[drawingName]}"/></svg>
+  </figure>`;
+}
 
-  return `<figure class="photo">${content}</figure>`;
+// Photos in assets/ take priority over the internet ones (see README.md).
+const photoExtensions = ["jpg", "jpeg", "png", "webp"];
+
+function findFirstPhoto([source, ...otherSources], onFound) {
+  if (!source) return;
+  const probe = new Image();
+  probe.onload = () => onFound(source);
+  probe.onerror = () => findFirstPhoto(otherSources, onFound);
+  probe.src = source;
+}
+
+function applyPhotos() {
+  stage.querySelectorAll("[data-photo]").forEach(element => {
+    const { photo, fallback, alt } = element.dataset;
+    const sources = [...photoExtensions.map(extension => `assets/${photo}.${extension}`), fallback];
+    findFirstPhoto(sources, source => {
+      if (element.matches("figure")) element.innerHTML = `<img src="${source}" alt="${alt}">`;
+      else element.style.setProperty("--hero-photo", `url("${source}")`);
+    });
+  });
 }
 
 function renderHeader() {
@@ -57,7 +80,7 @@ function renderHeader() {
 
 function renderHero() {
   return `<section class="hero" id="inicio">
-    <div class="hero-backdrop" role="img" aria-label="Interior de una planta industrial"></div>
+    <div class="hero-backdrop" role="img" aria-label="Interior de una planta industrial" data-photo="portada" data-fallback="https://images.unsplash.com/photo-1496247749665-49cf5b1022e9?auto=format&fit=crop&w=2400&q=70"></div>
     <div class="hero-content wrap">
       <span class="eyebrow">SIG · Soluciones Industriales</span>
       <h1>Soluciones Industriales Galante</h1>
@@ -70,7 +93,7 @@ function renderHero() {
 
 function renderAboutSection() {
   return `<section class="wrap split about" id="empresa" data-reveal>
-    ${renderPhoto("structures", "estructura metálica industrial", "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85")}
+    ${renderPhoto("empresa", "structures", "estructura metálica industrial", "https://www.eldiarioweb.com/wp-content/uploads/2026/07/economia-industria-metalu%CC%81rgica-.jpg")}
     <div>
       <h2>La empresa</h2>
       <p>SIG nace para acompañar a industrias y empresas en sus trabajos técnicos. Nuestro objetivo es cumplir con los plazos, trabajar con seguridad y dar un trato directo.</p>
@@ -81,9 +104,26 @@ function renderAboutSection() {
 
 function renderServiceRow(service) {
   return `<article class="split service" data-reveal>
-    ${renderPhoto(service.drawing, service.title.toLowerCase(), service.photo)}
+    ${renderPhoto(service.file, service.drawing, service.title.toLowerCase(), service.photo)}
     <div class="service-text"><h3>${service.title}</h3><p>${service.description}</p></div>
   </article>`;
+}
+
+const sectors = [
+  { name: "Automotriz", description: "Automatización, manipulación de materiales y ergonomía en líneas de producción." },
+  { name: "Siderurgia e ingeniería", description: "Soluciones a medida para entornos industriales exigentes." },
+  { name: "Papel y packaging", description: "Procesos de tubos espiralados y productos de papel biodegradables." },
+  { name: "Alimentos y gastronomía", description: "Producción con los requisitos de calidad de un sector regulado." }
+];
+
+function renderExperienceSection() {
+  const items = sectors.map(sector => `<li><h3>${sector.name}</h3><p>${sector.description}</p></li>`).join("");
+
+  return `<section class="experience" id="experiencia"><div class="wrap" data-reveal>
+    <h2>Más de 20 años de experiencia industrial</h2>
+    <p>SIG se apoya en más de dos décadas de ingeniería, producción y puesta en marcha, con proyectos que sumaron trabajo junto a equipos de Argentina y Europa.</p>
+    <ul class="sectors">${items}</ul>
+  </div></section>`;
 }
 
 function renderProcessSection() {
@@ -144,6 +184,7 @@ function renderPage() {
         <h2>Servicios</h2>
         ${services.map(renderServiceRow).join("")}
       </div></section>
+      ${renderExperienceSection()}
       ${renderProcessSection()}
       ${renderContactSection()}
     </main>
@@ -202,6 +243,7 @@ function mountPage() {
   });
   document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
   stage.querySelectorAll("[data-reveal]").forEach(element => revealObserver.observe(element));
+  applyPhotos();
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
   updateActiveNavigationLink();
 }
