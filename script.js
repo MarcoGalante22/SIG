@@ -14,9 +14,9 @@ const drawingPaths = {
 };
 
 const services = [
-  { title: "Mantenimiento industrial", drawing: "maintenance", description: "Mantenimiento preventivo y correctivo de equipos y líneas de producción. El objetivo es reducir las paradas no programadas." },
-  { title: "Montajes y estructuras metálicas", drawing: "structures", description: "Fabricación y montaje de estructuras, soportes y plataformas. Cada trabajo se adapta a las necesidades de la planta." },
-  { title: "Instalaciones eléctricas", drawing: "electrical", description: "Tableros, cableado y adecuación de instalaciones industriales. Trabajo ordenado y con foco en la seguridad." }
+  { title: "Mantenimiento industrial", drawing: "maintenance", photo: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85", description: "Mantenimiento preventivo y correctivo de equipos y líneas de producción. El objetivo es reducir las paradas no programadas." },
+  { title: "Montajes y estructuras metálicas", drawing: "structures", photo: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=85", description: "Fabricación y montaje de estructuras, soportes y plataformas. Cada trabajo se adapta a las necesidades de la planta." },
+  { title: "Instalaciones eléctricas", drawing: "electrical", photo: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85", description: "Tableros, cableado y adecuación de instalaciones industriales. Trabajo ordenado y con foco en la seguridad." }
 ];
 
 const navigationLinks = [
@@ -47,24 +47,34 @@ function renderHeader() {
 
   return `<header class="site-header"><div class="wrap header-content">
     <a class="brand" href="#inicio">SIG<small>Soluciones Industriales Galante</small></a>
-    <nav aria-label="Secciones">${links}</nav>
+    <div class="header-tools">
+      <nav aria-label="Secciones">${links}</nav>
+      <label class="theme-switch" aria-label="Cambiar entre modo oscuro y claro">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <input id="theme-toggle" type="checkbox" aria-label="Activar modo claro">
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+        <span class="theme-icon" aria-hidden="true">☀</span>
+      </label>
+    </div>
   </div></header>`;
 }
 
 function renderHero() {
-  return `<section class="wrap split hero" id="inicio" data-reveal>
-    <div class="hero-text">
+  return `<section class="hero" id="inicio">
+    <div class="hero-backdrop" role="img" aria-label="Interior de una planta industrial"></div>
+    <div class="hero-content wrap">
+      <span class="eyebrow">SIG · Soluciones Industriales</span>
       <h1>Soluciones Industriales Galante</h1>
       <p>Respuestas concretas para las necesidades de su industria.</p>
-      <div class="hero-actions"><a class="button" href="#contacto">Solicitar presupuesto</a><a class="button secondary" href="#servicios">Ver servicios</a></div>
+      <div class="hero-actions"><a class="button" href="#contacto">Solicitar presupuesto</a><a class="button secondary" href="#empresa">Conocer la empresa</a></div>
     </div>
-    ${renderPhoto("plant", "planta industrial")}
+    <a class="scroll-cue" href="#empresa" aria-label="Bajar a la sección La empresa"><span></span>Descubrí SIG</a>
   </section>`;
 }
 
 function renderAboutSection() {
   return `<section class="wrap split about" id="empresa" data-reveal>
-    ${renderPhoto("structures", "equipo trabajando en planta")}
+    ${renderPhoto("structures", "estructura metálica industrial", "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85")}
     <div>
       <h2>La empresa</h2>
       <p>SIG nace para acompañar a industrias y empresas en sus trabajos técnicos. Nuestro objetivo es cumplir con los plazos, trabajar con seguridad y dar un trato directo.</p>
@@ -75,7 +85,7 @@ function renderAboutSection() {
 
 function renderServiceRow(service) {
   return `<article class="split service" data-reveal>
-    ${renderPhoto(service.drawing, service.title.toLowerCase())}
+    ${renderPhoto(service.drawing, service.title.toLowerCase(), service.photo)}
     <div class="service-text"><h3>${service.title}</h3><p>${service.description}</p></div>
   </article>`;
 }
@@ -172,6 +182,12 @@ function updateActiveNavigationLink() {
 // Also jumps to the section named in the URL, because it does not exist until rendered.
 function mountPage() {
   stage.innerHTML = renderPage();
+  const themeToggle = document.getElementById("theme-toggle");
+  themeToggle.checked = false;
+  themeToggle.addEventListener("change", () => {
+    stage.querySelector(".site").classList.toggle("light-theme", themeToggle.checked);
+    themeToggle.setAttribute("aria-label", themeToggle.checked ? "Activar modo oscuro" : "Activar modo claro");
+  });
   stage.querySelectorAll("[data-reveal]").forEach(element => revealObserver.observe(element));
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
   updateActiveNavigationLink();
