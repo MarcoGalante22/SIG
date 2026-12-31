@@ -1,6 +1,6 @@
 // Placeholder contact data: replace with the real one.
 const contactInformation = {
-  email: "contacto@siggalante.com.ar",
+  email: "glgalante@gmail.com",
   phoneLabel: "+54 11 6011-7349",
   phoneLink: "+541160117349"
 };
@@ -18,7 +18,7 @@ const services = [
   { title: "Manipulación de materiales y ergonomía", file: "servicio-manipulacion", drawing: "structures", photo: "https://images.unsplash.com/photo-1777642328916-d96fc156f32b?auto=format&fit=crop&w=1200&q=80", description: "Equipos y dispositivos para mover piezas y cargas con menos esfuerzo, mejorando la seguridad de cada puesto y el ritmo de trabajo." },
   { title: "Ingeniería y proyectos llave en mano", file: "servicio-proyectos", drawing: "structures", photo: "https://images.unsplash.com/photo-1787039467622-ddec5c24320c?auto=format&fit=crop&w=1200&q=80", description: "Un solo responsable para todo el proyecto: relevamiento, propuesta técnica, diseño, fabricación, montaje y puesta en marcha." },
   { title: "Optimización de procesos y layout", file: "servicio-procesos", drawing: "plant", photo: "https://images.unsplash.com/photo-1772299121503-cd62a57e3a26?auto=format&fit=crop&w=1200&q=80", description: "Ordenamos sectores y celdas de producción para mejorar el flujo de materiales y la eficiencia, y capacitamos al personal en los nuevos estándares." },
-  { title: "Gestión de calidad y auditorías", file: "servicio-calidad", drawing: "electrical", photo: "https://images.unsplash.com/photo-1717386255773-a456c611dc4e?auto=format&fit=crop&w=1200&q=80", description: "Acompañamos a su planta en sistemas de calidad y en la preparación de auditorías ISO 9001, BRCGS y FSSC 22000." }
+  { title: "Gestión de calidad y auditorías", file: "servicio-calidad", drawing: "electrical", photo: "https://images.unsplash.com/photo-1717386255773-a456c611dc4e?auto=format&fit=crop&w=1200&q=80", description: "Acompañamos a su planta en sistemas de calidad y en la preparación de auditorías." }
 ];
 
 const navigationLinks = [
@@ -33,7 +33,7 @@ const workSteps = [
   { title: "Consulta", description: "Nos cuenta qué necesita." },
   { title: "Visita técnica", description: "Relevamos el lugar y las condiciones." },
   { title: "Presupuesto", description: "Detallamos tareas, plazos y costos." },
-  { title: "Ejecución", description: "Realizamos el trabajo y lo revisamos juntos." }
+  { title: "Ejecución", description: "Realizamos el trabajo y lo revisamos en conjunto con el cliente." }
 ];
 
 // Shows a line drawing until applyPhotos() finds a photo.
@@ -69,7 +69,7 @@ function renderHeader() {
   const links = navigationLinks.map(link => `<a href="#${link.sectionId}">${link.label}</a>`).join("");
 
   return `<header class="site-header"><div class="wrap header-content">
-    <a class="brand" href="#inicio">SIG<small>Soluciones Industriales Galante</small></a>
+    <a class="brand" href="#inicio"><img src="assets/logo.png" alt="SIG" onerror="this.replaceWith(this.alt)"><small>Soluciones Industriales Galante</small></a>
     <div class="header-tools">
       <nav aria-label="Secciones">${links}</nav>
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
@@ -80,11 +80,9 @@ function renderHeader() {
 
 function renderHero() {
   return `<section class="hero" id="inicio">
-    <div class="hero-backdrop" role="img" aria-label="Interior de una planta industrial" data-photo="portada" data-fallback="https://images.unsplash.com/photo-1496247749665-49cf5b1022e9?auto=format&fit=crop&w=2400&q=70"></div>
+    <div class="hero-backdrop" role="img" aria-label="Interior de una planta industrial" data-photo="fondo" data-fallback="https://images.unsplash.com/photo-1496247749665-49cf5b1022e9?auto=format&fit=crop&w=2400&q=70"></div>
     <div class="hero-content wrap">
-      <span class="eyebrow">SIG · Soluciones Industriales</span>
-      <h1>Soluciones Industriales Galante</h1>
-      <p>Respuestas concretas para las necesidades de su industria.</p>
+      <h1><img class="hero-logo" src="assets/portada.png" alt="Soluciones Industriales Galante" onerror="this.replaceWith(this.alt)"></h1>
       <div class="hero-actions"><a class="button" href="#contacto">Solicitar presupuesto</a><a class="button secondary" href="#empresa">Conocer la empresa</a></div>
     </div>
     <a class="scroll-cue" href="#empresa" aria-label="Bajar a la sección La empresa"><span></span>Descubrí SIG</a>
@@ -113,7 +111,6 @@ const sectors = [
   { name: "Automotriz", description: "Automatización, manipulación de materiales y ergonomía en líneas de producción." },
   { name: "Siderurgia e ingeniería", description: "Soluciones a medida para entornos industriales exigentes." },
   { name: "Papel y packaging", description: "Procesos de tubos espiralados y productos de papel biodegradables." },
-  { name: "Alimentos y gastronomía", description: "Producción con los requisitos de calidad de un sector regulado." }
 ];
 
 function renderExperienceSection() {

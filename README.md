@@ -5,7 +5,7 @@ copiala en la carpeta `assets/` (al lado de `index.html`) con este nombre:
 
 | Nombre                    | Dónde aparece                                   |
 |---------------------------|-------------------------------------------------|
-| `portada`                 | Fondo de la portada                             |
+| `fondo`                   | Fondo de la portada                             |
 | `empresa`                 | Sección "La empresa"                            |
 | `servicio-automatizacion` | Servicio: Automatización industrial             |
 | `servicio-manipulacion`   | Servicio: Manipulación de materiales y ergonomía |
@@ -15,6 +15,13 @@ copiala en la carpeta `assets/` (al lado de `index.html`) con este nombre:
 
 - Formatos: `.jpg`, `.jpeg`, `.png` o `.webp`, con la extensión en minúsculas.
   Ejemplo: `assets/empresa.jpg`.
-- Medidas recomendadas: horizontales, 1200 × 900 px (la portada, 2400 px de ancho o más).
+- Medidas recomendadas: horizontales, 1200 × 900 px (el fondo, 2400 px de ancho o más).
 - No hace falta tener todas: las que falten se siguen cargando de internet.
 - Sin archivo propio y sin conexión, se muestra un dibujo de líneas.
+
+## Logos
+
+- `assets/portada.png`: imagen grande en el centro de la portada.
+- `assets/logo.png`: arriba a la izquierda, en la barra superior.
+
+Tienen que ser `.png`. Si falta alguno, en su lugar se muestra texto.
