@@ -196,6 +196,10 @@ function mountPage() {
     document.body.style.overflow = isOpen ? "" : "hidden";
   });
   mobileMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  mobileMenu.addEventListener("click", event => {
+    // Close only when the backdrop itself is clicked, not when a menu option is clicked.
+    if (event.target === mobileMenu) closeMenu();
+  });
   document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
   stage.querySelectorAll("[data-reveal]").forEach(element => revealObserver.observe(element));
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
